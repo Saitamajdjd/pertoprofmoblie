@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "649577445266",
+    "project_id": "pertoprof",
+    "storage_bucket": "pertoprof.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:649577445266:android:88b3b9f2cee8d30858734b",
+        "android_client_info": {
+          "package_name": "br.com.pertoprof.perto_prof"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLVgvST0xlfDNZf0RqqzdE8REfq27lzDE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,499 @@
+rules_version = '2';
+// users/{uid}: identidade privada (uid, email, role e createdAt imutáveis).
+// teachers/{uid}: perfil público sem contatos; média/contagem só mudam junto com uma avaliação.
+// Datas sempre pelo horário do servidor.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() { return request.auth != null; }
+    function isOwner(uid) { return isAuthenticated() && request.auth.uid == uid; }
+    function text(value, min, max) {
+      return value is string && value.size() >= min && value.size() <= max;
+    }
+    function validState(state) {
+      return state in ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS',
+        'MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+    }
+    function isValidUser(d, uid) {
+      return d.keys().hasAll(['uid','fullName','email','role','city','state',
+          'createdAt','updatedAt','termsVersion','termsAcceptedAt'])
+        && d.keys().hasOnly(['uid','fullName','email','role','city','state',
+          'createdAt','updatedAt','termsVersion','termsAcceptedAt'])
+        && text(d.uid, 1, 128) && d.uid == uid
+        && text(d.fullName, 3, 120)
+        && text(d.email, 3, 254) && d.email == request.auth.token.email
+        && d.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && d.role in ['student', 'teacher']
+        && text(d.city, 2, 100) && validState(d.state)
+        && d.createdAt is timestamp && d.updatedAt is timestamp
+        && d.updatedAt == request.time
+        && d.termsVersion in ['2026-10-15', currentTermsVersion()]
+        && d.termsAcceptedAt is timestamp;
+    }
+    // Mesmo valor de legalDocumentsVersion em lib/features/legal/domain/legal_documents.dart.
+    function currentTermsVersion() { return '2026-11-28'; }
+    // Rules não têm laços; validamos item a item.
+    function subjectAt(items, i) { return items.size() <= i || text(items[i], 2, 60); }
+    function validSubjects(items) {
+      return items is list && items.size() >= 1 && items.size() <= 10
+        && subjectAt(items,0) && subjectAt(items,1) && subjectAt(items,2)
+        && subjectAt(items,3) && subjectAt(items,4) && subjectAt(items,5)
+        && subjectAt(items,6) && subjectAt(items,7) && subjectAt(items,8) && subjectAt(items,9);
+    }
+    // A normalização completa estoura o limite das rules; validamos só tamanho/minúsculas e estrutura básica.
+    function keyMatches(key, shown) {
+      return key is string && key.size() == shown.size() && key == key.lower();
+    }
+    function locationKeys(d, subject) {
+      return ['br|' + subject, 'uf:' + d.state + '|' + subject,
+        'cidade:' + d.state + ':' + d.cityNorm + '|' + subject];
+    }
+    function validPriceBand(d) {
+      return (d.hourlyRate <= 50 && d.priceBand == 'ate50')
+        || (d.hourlyRate > 50 && d.hourlyRate <= 100 && d.priceBand == '50a100')
+        || (d.hourlyRate > 100 && d.hourlyRate <= 150 && d.priceBand == '100a150')
+        || (d.hourlyRate > 150 && d.hourlyRate <= 250 && d.priceBand == '150a250')
+        || (d.hourlyRate > 250 && d.priceBand == 'acima250');
+    }
+    function validSearchFields(d) {
+      return d.active is bool
+        && keyMatches(d.cityNorm, d.city)
+        && d.searchKeys is list && d.searchKeys.size() == 3 * (d.subjects.size() + 1)
+        && d.searchKeys[0:3] == locationKeys(d, '*')
+        && validPriceBand(d);
+    }
+    // Validar cada item de availabilitySlots estoura o limite das rules; o app valida e descarta inválidos.
+    function validSlots(d) {
+      return !('availabilitySlots' in d)
+        || (d.availabilitySlots is list && d.availabilitySlots.size() <= 20);
+    }
+    function isValidTeacher(d, uid) {
+      return d.keys().hasAll(['userId','publicName','subjects','education','qualifications',
+          'bio','hourlyRate','teachingMode','availability','city','state','createdAt',
+          'updatedAt','ratingAverage','ratingCount','active','cityNorm',
+          'searchKeys','priceBand'])
+        && d.keys().hasOnly(['userId','publicName','subjects','education','qualifications',
+          'bio','hourlyRate','teachingMode','availability','city','state','createdAt',
+          'updatedAt','ratingAverage','ratingCount','active','cityNorm',
+          'searchKeys','priceBand','availabilitySlots','ratingSum','lastReviewId'])
+        && validSearchFields(d) && validSlots(d)
+        && text(d.userId,1,128) && d.userId == uid
+        && text(d.publicName,3,120) && validSubjects(d.subjects)
+        && text(d.education,2,500) && text(d.qualifications,2,1000)
+        && text(d.bio,30,2000) && text(d.availability,2,500)
+        && d.hourlyRate is number && d.hourlyRate > 0 && d.hourlyRate <= 10000
+        && d.teachingMode in ['inPerson','online','both']
+        && text(d.city,2,100) && validState(d.state)
+        && d.ratingAverage is number && d.ratingAverage >= 0 && d.ratingAverage <= 5
+        && d.ratingCount is int && d.ratingCount >= 0
+        && d.createdAt is timestamp && d.updatedAt is timestamp && d.updatedAt == request.time;
+    }
+    function teacherOwnerAfter(uid) {
+      let user = getAfter(/databases/$(database)/documents/users/$(uid)).data;
+      return user.uid == uid && user.role == 'teacher'
+        && user.city == request.resource.data.city && user.state == request.resource.data.state;
+    }
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow delete: if isOwner(uid);
+      allow create: if isOwner(uid) && isValidUser(request.resource.data, uid)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.termsAcceptedAt == request.time
+        && (request.resource.data.role == 'student' ||
+          getAfter(/databases/$(database)/documents/teachers/$(uid)).data.userId == uid);
+      allow update: if isOwner(uid) && isValidUser(request.resource.data, uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName','city','state','updatedAt','termsVersion','termsAcceptedAt'])
+        // Aceite de novos termos exige a versão vigente.
+        && (request.resource.data.termsVersion == resource.data.termsVersion
+          || (request.resource.data.termsVersion == currentTermsVersion()
+            && request.resource.data.termsAcceptedAt == request.time))
+        && (request.resource.data.termsAcceptedAt == resource.data.termsAcceptedAt
+          || request.resource.data.termsAcceptedAt == request.time)
+        && (resource.data.role != 'teacher' ||
+          (getAfter(/databases/$(database)/documents/teachers/$(uid)).data.city == request.resource.data.city
+          && getAfter(/databases/$(database)/documents/teachers/$(uid)).data.state == request.resource.data.state));
+    }
+    match /teachers/{uid} {
+      // Dono lê antes da verificação para concluir o cadastro.
+      allow get: if isOwner(uid) || (isAuthenticated() && request.auth.token.email_verified == true);
+      // Perfis pausados nunca aparecem na busca.
+      allow list: if isAuthenticated() && request.auth.token.email_verified == true
+        && request.query.limit != null && request.query.limit <= 50
+        && resource.data.active == true;
+      allow create: if isOwner(uid) && isValidTeacher(request.resource.data, uid)
+        && teacherOwnerAfter(uid) && request.resource.data.createdAt == request.time
+        && request.resource.data.ratingAverage == 0 && request.resource.data.ratingCount == 0;
+      allow update: if isOwner(uid) && request.auth.token.email_verified == true
+        && isValidTeacher(request.resource.data, uid) && teacherOwnerAfter(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'publicName','subjects','education','qualifications','bio','hourlyRate',
+          'teachingMode','availability','city','state','updatedAt',
+          'active','cityNorm','searchKeys','priceBand','availabilitySlots']);
+      // Sem Cloud Functions, a média só muda na mesma transação que cria a avaliação.
+      allow update: if verified() && validRatingUpdate(uid);
+      allow delete: if isOwner(uid);
+    }
+    function verified() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+    function userDoc(uid) { return get(/databases/$(database)/documents/users/$(uid)).data; }
+    function myRole() { return userDoc(request.auth.uid).role; }
+    function contractPath(id) { return /databases/$(database)/documents/contracts/$(id); }
+    function lockPath(studentId, teacherId) {
+      return /databases/$(database)/documents/contractLocks/$(studentId + '_' + teacherId);
+    }
+    function isParty(c) {
+      return request.auth.uid == c.studentId || request.auth.uid == c.teacherId;
+    }
+    function validRatingUpdate(uid) {
+      let before = resource.data;
+      let after = request.resource.data;
+      let reviewPath = /databases/$(database)/documents/teacherReviews/$(after.lastReviewId);
+      return after.diff(before).affectedKeys()
+          .hasOnly(['ratingSum','ratingCount','ratingAverage','lastReviewId'])
+        && after.lastReviewId is string
+        && !exists(reviewPath) && existsAfter(reviewPath)
+        && getAfter(reviewPath).data.teacherId == uid
+        && after.ratingCount == before.ratingCount + 1
+        && after.ratingSum == before.get('ratingSum', 0) + getAfter(reviewPath).data.rating
+        && after.ratingAverage == after.ratingSum / after.ratingCount;
+    }
+
+    // Dados extras do aluno; professores só veem a cópia enviada na contratação.
+    match /studentProfiles/{uid} {
+      allow get: if isOwner(uid);
+      allow create, update: if isOwner(uid) && verified() && myRole() == 'student'
+        && request.resource.data.keys().hasOnly(['bio','interests','goals','updatedAt'])
+        && request.resource.data.keys().hasAll(['bio','interests','goals','updatedAt'])
+        && text(request.resource.data.bio, 0, 500)
+        && text(request.resource.data.goals, 0, 500)
+        && request.resource.data.interests is list
+        && request.resource.data.interests.size() <= 10
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isOwner(uid);
+      allow list: if false;
+    }
+
+    match /users/{uid}/favorites/{teacherId} {
+      allow get, list: if isOwner(uid);
+      allow create: if isOwner(uid) && verified() && myRole() == 'student'
+        && request.resource.data.keys().hasOnly(['teacherId','createdAt'])
+        && request.resource.data.teacherId == teacherId
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/teachers/$(teacherId));
+      allow delete: if isOwner(uid);
+      allow update: if false;
+    }
+
+    // Fluxo: pending -> accepted|declined|cancelled; accepted -> completed (acordo ou 24 h).
+    function validNewContract(contractId) {
+      let d = request.resource.data;
+      let me = userDoc(request.auth.uid);
+      let teacher = get(/databases/$(database)/documents/teachers/$(d.teacherId)).data;
+      let lock = lockPath(request.auth.uid, d.teacherId);
+      return d.keys().hasOnly(['studentId','teacherId','status','studentSnapshot',
+          'teacherSnapshot','message','endRequestedBy','createdAt','updatedAt'])
+        && d.keys().hasAll(['studentId','teacherId','status','studentSnapshot',
+          'teacherSnapshot','message','endRequestedBy','createdAt','updatedAt'])
+        && d.studentId == request.auth.uid && d.teacherId is string
+        && d.teacherId != d.studentId
+        && me.role == 'student' && teacher.active == true
+        && d.status == 'pending' && d.endRequestedBy == null
+        && d.createdAt == request.time && d.updatedAt == request.time
+        && text(d.message, 0, 500)
+        && d.teacherSnapshot == {'publicName': teacher.publicName, 'city': teacher.city,
+          'state': teacher.state}
+        && d.studentSnapshot.keys().hasOnly(['name','city','state','bio','interests','goals'])
+        && d.studentSnapshot.name == me.fullName && d.studentSnapshot.city == me.city
+        && d.studentSnapshot.state == me.state
+        && text(d.studentSnapshot.bio, 0, 500) && text(d.studentSnapshot.goals, 0, 500)
+        && d.studentSnapshot.interests is list && d.studentSnapshot.interests.size() <= 10
+        && !exists(lock) && getAfter(lock).data.contractId == contractId;
+    }
+    function validContractTransition() {
+      let before = resource.data;
+      let after = request.resource.data;
+      let uid = request.auth.uid;
+      let changed = after.diff(before).affectedKeys();
+      let lock = lockPath(before.studentId, before.teacherId);
+      return after.updatedAt == request.time && isParty(before) && (
+        (uid == before.teacherId && before.status == 'pending' && after.status == 'accepted'
+          && changed.hasOnly(['status','updatedAt','respondedAt'])
+          && after.respondedAt == request.time)
+        || (uid == before.teacherId && before.status == 'pending' && after.status == 'declined'
+          && changed.hasOnly(['status','updatedAt','respondedAt'])
+          && after.respondedAt == request.time && !existsAfter(lock))
+        || (uid == before.studentId && before.status == 'pending' && after.status == 'cancelled'
+          && changed.hasOnly(['status','updatedAt']) && !existsAfter(lock))
+        || (before.status == 'accepted' && after.status == 'accepted'
+          && before.endRequestedBy == null && after.endRequestedBy == uid
+          && after.get('endRequestedAt', null) == request.time
+          && changed.hasOnly(['endRequestedBy','endRequestedAt','updatedAt']))
+        || (before.status == 'accepted' && after.status == 'accepted'
+          && before.endRequestedBy != null && after.endRequestedBy == null
+          && after.get('endRequestedAt', null) == null && !endDeadlinePassed(before)
+          && changed.hasOnly(['endRequestedBy','endRequestedAt','updatedAt']))
+        || (before.status == 'accepted' && after.status == 'completed'
+          && before.endRequestedBy != null && before.endRequestedBy != uid
+          && after.get('endResolution', 'accepted') == 'accepted'
+          && changed.hasOnly(['status','updatedAt','completedAt','endResolution'])
+          && after.completedAt == request.time && !existsAfter(lock))
+        // Sem servidor, qualquer parte registra o encerramento após 24 h sem resposta.
+        || (before.status == 'accepted' && after.status == 'completed'
+          && before.endRequestedBy != null && endDeadlinePassed(before)
+          && after.endResolution == 'expired'
+          && changed.hasOnly(['status','updatedAt','completedAt','endResolution'])
+          && after.completedAt == request.time && !existsAfter(lock))
+        || validAccountClosure(before, after, uid, changed, lock)
+      );
+    }
+    // Pedidos antigos sem endRequestedAt não expiram.
+    function endDeadlinePassed(before) {
+      return before.get('endRequestedAt', null) != null
+        && request.time >= before.endRequestedAt + duration.value(24, 'h');
+    }
+    function validReadMarker() {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      return (request.auth.uid == resource.data.studentId
+          && changed.hasOnly(['studentReadAt'])
+          && request.resource.data.studentReadAt == request.time)
+        || (request.auth.uid == resource.data.teacherId
+          && changed.hasOnly(['teacherReadAt'])
+          && request.resource.data.teacherReadAt == request.time);
+    }
+    // Na exclusão de conta, anonimiza quem saiu e cancela se aberta, mantendo o histórico.
+    function validAccountClosure(before, after, uid, changed, lock) {
+      let anonStudent = {'name': 'Usuário removido', 'city': '', 'state': '', 'bio': '',
+        'interests': [], 'goals': ''};
+      let anonTeacher = {'publicName': 'Usuário removido', 'city': '', 'state': ''};
+      return after.closedBy == uid && after.closedReason == 'accountDeleted'
+        && ((uid == before.studentId && after.studentSnapshot == anonStudent
+            && after.teacherSnapshot == before.teacherSnapshot)
+          || (uid == before.teacherId && after.teacherSnapshot == anonTeacher
+            && after.studentSnapshot == before.studentSnapshot))
+        && ((before.status in ['pending','accepted'] && after.status == 'cancelled'
+            && !existsAfter(lock))
+          || (before.status in ['declined','cancelled','completed']
+            && after.status == before.status))
+        && changed.hasOnly(['status','updatedAt','closedBy','closedReason',
+          'studentSnapshot','teacherSnapshot']);
+    }
+    match /contracts/{contractId} {
+      allow get, list: if verified() && isParty(resource.data);
+      allow create: if verified() && validNewContract(contractId);
+      allow update: if verified() && (validContractTransition() || validReadMarker());
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function validMessage() {
+          let c = getAfter(contractPath(contractId)).data;
+          let m = request.resource.data;
+          return isParty(c) && c.status == 'accepted' && m.senderId == request.auth.uid
+            && m.keys().hasOnly(['senderId','type','text','proposalId','createdAt'])
+            && m.keys().hasAll(['senderId','type','text','proposalId','createdAt'])
+            && m.createdAt == request.time
+            && ((m.type == 'text' && text(m.text, 1, 2000) && m.proposalId == null)
+              || (m.type in ['contractAccepted','endRequested'] && text(m.text, 0, 300)
+                && m.proposalId == null)
+              || (m.type in ['proposal','proposalUpdated','proposalAccepted',
+                  'proposalDeclined','proposalChangeRequested','proposalCancelled']
+                && text(m.text, 0, 300) && m.proposalId is string
+                && existsAfter(/databases/$(database)/documents/contracts/$(contractId)/proposals/$(m.proposalId))));
+        }
+        allow get, list: if verified() && isParty(get(contractPath(contractId)).data);
+        allow create: if verified() && validMessage();
+        allow update, delete: if false;
+      }
+
+      match /proposals/{proposalId} {
+        function validTimes(p) {
+          return p.startAt is timestamp && p.endAt is timestamp
+            && p.startAt > request.time && p.endAt > p.startAt
+            && p.endAt <= p.startAt + duration.value(12, 'h');
+        }
+        function validUrl(url) {
+          return url == null || (url is string && url.size() <= 500
+            && url.matches('^https?://[^ ]+$'));
+        }
+        // Opcional para manter compatibilidade com propostas antigas.
+        function validMode(p) {
+          return !('mode' in p) || p.mode in ['online','inPerson'];
+        }
+        function validNewProposal() {
+          let c = get(contractPath(contractId)).data;
+          let p = request.resource.data;
+          return isParty(c) && c.status == 'accepted'
+            && p.keys().hasOnly(['studentId','teacherId','proposedBy','startAt','endAt',
+              'meetingUrl','mode','note','status','version','responseNote','createdAt','updatedAt'])
+            && validMode(p)
+            && p.keys().hasAll(['studentId','teacherId','proposedBy','startAt','endAt',
+              'meetingUrl','note','status','version','responseNote','createdAt','updatedAt'])
+            && p.studentId == c.studentId && p.teacherId == c.teacherId
+            && p.proposedBy == request.auth.uid && p.status == 'pending' && p.version == 1
+            && validTimes(p) && validUrl(p.meetingUrl) && text(p.note, 0, 300)
+            && p.responseNote == null
+            && p.createdAt == request.time && p.updatedAt == request.time;
+        }
+        function validCancellation(before, after, uid, changed) {
+          return before.status == 'accepted' && after.status == 'cancelled'
+            && before.startAt > request.time && text(after.responseNote, 0, 300)
+            && after.cancelledBy == uid && after.cancelledAt == request.time
+            && changed.hasOnly(['status','updatedAt','responseNote','cancelledBy',
+              'cancelledAt']);
+        }
+        function validProposalUpdate() {
+          let before = resource.data;
+          let after = request.resource.data;
+          let uid = request.auth.uid;
+          let changed = after.diff(before).affectedKeys();
+          let responder = uid != before.proposedBy;
+          // Numa transação de encerramento, o status lido antes ainda é 'accepted'.
+          let contractStatus = get(contractPath(contractId)).data.status;
+          return isParty(before) && after.updatedAt == request.time && (
+            // Permite cancelar aulas futuras órfãs de contratações já encerradas.
+            (contractStatus == 'completed' && validCancellation(before, after, uid, changed))
+            || (contractStatus == 'accepted' && (
+              (responder && before.status == 'pending' && after.status == 'accepted'
+                && before.startAt > request.time && after.respondedAt == request.time
+                && changed.hasOnly(['status','updatedAt','respondedAt','meetingUrl'])
+                && (after.meetingUrl == before.meetingUrl
+                  || (uid == before.teacherId && validUrl(after.meetingUrl))))
+              || (responder && before.status == 'pending'
+                && after.status in ['declined','changeRequested']
+                && after.respondedAt == request.time && text(after.responseNote, 0, 300)
+                && changed.hasOnly(['status','updatedAt','respondedAt','responseNote']))
+              || validCancellation(before, after, uid, changed)
+              || (before.status == 'accepted' && after.status == 'accepted'
+                && request.time < before.endAt
+                && ((uid == before.studentId
+                    && changed.hasOnly(['studentConfirmedAt','updatedAt'])
+                    && after.studentConfirmedAt == request.time)
+                  || (uid == before.teacherId
+                    && changed.hasOnly(['teacherConfirmedAt','updatedAt'])
+                    && after.teacherConfirmedAt == request.time)))
+              || (!responder && before.status in ['pending','changeRequested']
+                && after.status == 'pending' && after.version == before.version + 1
+                && validTimes(after) && validUrl(after.meetingUrl) && text(after.note, 0, 300)
+                && after.responseNote == null && validMode(after)
+                && changed.hasOnly(['startAt','endAt','meetingUrl','mode','note','status',
+                  'version','responseNote','updatedAt']))
+            ))
+          );
+        }
+        allow get, list: if verified() && isParty(get(contractPath(contractId)).data);
+        allow create: if verified() && validNewProposal();
+        allow update: if verified() && validProposalUpdate();
+        allow delete: if false;
+      }
+    }
+
+    match /{path=**}/proposals/{proposalId} {
+      allow list: if verified() && isParty(resource.data);
+    }
+
+    // Impede duas solicitações abertas entre o mesmo aluno e professor.
+    match /contractLocks/{lockId} {
+      allow get: if verified() && (lockId.split('_')[0] == request.auth.uid
+        || lockId.split('_')[1] == request.auth.uid);
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['studentId','teacherId','contractId'])
+        && request.resource.data.studentId == request.auth.uid
+        && lockId == request.auth.uid + '_' + request.resource.data.teacherId
+        && !exists(contractPath(request.resource.data.contractId))
+        && getAfter(contractPath(request.resource.data.contractId)).data.studentId == request.auth.uid
+        && getAfter(contractPath(request.resource.data.contractId)).data.teacherId
+          == request.resource.data.teacherId;
+      allow delete: if verified() && isParty(resource.data)
+        && getAfter(contractPath(resource.data.contractId)).data.status
+          in ['declined','cancelled','completed'];
+      allow list, update: if false;
+    }
+
+    match /users/{uid}/notifications/{notificationId} {
+      function validNotification() {
+        let n = request.resource.data;
+        let c = getAfter(contractPath(n.contractId)).data;
+        return n.keys().hasOnly(['type','actorId','actorName','contractId','proposalId',
+            'read','createdAt'])
+          && n.keys().hasAll(['type','actorId','actorName','contractId','proposalId',
+            'read','createdAt'])
+          && n.actorId == request.auth.uid
+          // Só endExpired notifica quem fez a escrita, pois avisa as duas partes.
+          && (uid != request.auth.uid
+            || (n.type == 'endExpired' && c.status == 'completed'))
+          && isParty(c) && (uid == c.studentId || uid == c.teacherId)
+          && ((request.auth.uid == c.studentId && n.actorName == c.studentSnapshot.name)
+            || (request.auth.uid == c.teacherId && n.actorName == c.teacherSnapshot.publicName))
+          && n.type in ['requestCreated','requestAccepted','requestDeclined','requestCancelled',
+            'newMessage','proposalCreated','proposalUpdated','proposalAccepted',
+            'proposalDeclined','proposalChangeRequested','proposalCancelled','endRequested',
+            'contractCompleted','accountDeleted','endRejected','endExpired']
+          && (n.proposalId == null || n.proposalId is string)
+          && n.read == false && n.createdAt == request.time;
+      }
+      allow get, list: if isOwner(uid);
+      allow create: if verified() && validNotification();
+      allow update: if isOwner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read == true;
+      allow delete: if isOwner(uid);
+    }
+
+    // Avaliação anônima (id = contratação); o professor avaliado não lê.
+    match /teacherReviews/{contractId} {
+      function validTeacherReview() {
+        let c = get(contractPath(contractId)).data;
+        let r = request.resource.data;
+        return c.studentId == request.auth.uid && c.status == 'completed'
+          && r.keys().hasOnly(['teacherId','rating','comment','createdAt'])
+          && r.keys().hasAll(['teacherId','rating','comment','createdAt'])
+          && r.teacherId == c.teacherId
+          && r.rating is int && r.rating >= 1 && r.rating <= 5
+          && text(r.comment, 0, 1000) && r.createdAt == request.time
+          && getAfter(/databases/$(database)/documents/teachers/$(c.teacherId)).data.lastReviewId
+            == contractId;
+      }
+      allow get, list: if verified() && myRole() == 'student';
+      allow create: if verified() && validTeacherReview();
+      allow update, delete: if false;
+    }
+
+    match /studentEvaluations/{contractId} {
+      function score(v) { return v is int && v >= 1 && v <= 5; }
+      function validStudentEvaluation() {
+        let c = get(contractPath(contractId)).data;
+        let e = request.resource.data;
+        return c.teacherId == request.auth.uid && c.status == 'completed'
+          && e.keys().hasOnly(['studentId','teacherId','teacherName','rating','punctuality',
+            'communication','commitment','comment','createdAt'])
+          && e.keys().hasAll(['studentId','teacherId','teacherName','rating','punctuality',
+            'communication','commitment','comment','createdAt'])
+          && e.studentId == c.studentId && e.teacherId == request.auth.uid
+          && e.teacherName == c.teacherSnapshot.publicName
+          && score(e.rating) && score(e.punctuality) && score(e.communication)
+          && score(e.commitment) && text(e.comment, 0, 1000) && e.createdAt == request.time;
+      }
+      allow get, list: if verified() && myRole() == 'teacher';
+      allow create: if verified() && validStudentEvaluation();
+      allow update: if false;
+      // Na exclusão do aluno, só apaga avaliações depois de remover users/{uid}.
+      allow list, delete: if verified() && resource.data.studentId == request.auth.uid
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Lidas apenas pelo console do Firebase.
+    match /reports/{reportId} {
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['reporterId','targetType','targetId','reason','createdAt'])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.targetType in ['teacherReview','studentEvaluation','message']
+        && text(request.resource.data.targetId, 1, 300)
+        && text(request.resource.data.reason, 3, 500)
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,1594 @@
+{
+  "@@locale": "pt",
+  "retry": "Tentar novamente",
+  "@retry": {
+    "description": "Geral"
+  },
+  "retrying": "Tentando…",
+  "@retrying": {
+    "description": "Geral"
+  },
+  "loadErrorTitle": "Não foi possível carregar",
+  "@loadErrorTitle": {
+    "description": "Geral"
+  },
+  "loading": "Carregando",
+  "@loading": {
+    "description": "Geral"
+  },
+  "confirm": "Confirmar",
+  "@confirm": {
+    "description": "Geral"
+  },
+  "send": "Enviar",
+  "@send": {
+    "description": "Geral"
+  },
+  "remove": "Remover",
+  "@remove": {
+    "description": "Geral"
+  },
+  "accept": "Aceitar",
+  "@accept": {
+    "description": "Geral"
+  },
+  "decline": "Recusar",
+  "@decline": {
+    "description": "Geral"
+  },
+  "you": "Você",
+  "@you": {
+    "description": "Geral"
+  },
+  "youLower": "você",
+  "@youLower": {
+    "description": "Geral"
+  },
+  "roleStudent": "Aluno",
+  "@roleStudent": {
+    "description": "Geral"
+  },
+  "roleTeacher": "Professor",
+  "@roleTeacher": {
+    "description": "Geral"
+  },
+  "participant": "{role}: {name}",
+  "@participant": {
+    "description": "Geral",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timeRange": "{start} às {end}",
+  "@timeRange": {
+    "description": "Geral",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "dateAndTimeRange": "{date}, {start} às {end}",
+  "@dateAndTimeRange": {
+    "description": "Geral",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "withReason": "{text}: “{reason}”",
+  "@withReason": {
+    "description": "Geral",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "sentence": "{text}.",
+  "@sentence": {
+    "description": "Geral",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "meetingLink": "Reunião: {url}",
+  "@meetingLink": {
+    "description": "Geral",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "noteLabel": "Observação: {note}",
+  "@noteLabel": {
+    "description": "Geral",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonLabel": "Motivo: {reason}",
+  "@reasonLabel": {
+    "description": "Geral",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonOptional": "Motivo (opcional)",
+  "@reasonOptional": {
+    "description": "Geral"
+  },
+  "linkOpenError": "Não foi possível abrir este link.",
+  "@linkOpenError": {
+    "description": "Geral"
+  },
+  "errorInvalidEmail": "Informe um e-mail válido.",
+  "@errorInvalidEmail": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorWeakPassword": "A senha não atende aos requisitos. Use uma senha mais forte.",
+  "@errorWeakPassword": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorEmailInUse": "Este e-mail já está cadastrado. Entre na sua conta ou recupere a senha.",
+  "@errorEmailInUse": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorInvalidCredential": "Não foi possível entrar. Confira seu e-mail e sua senha.",
+  "@errorInvalidCredential": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorUserDisabled": "Esta conta foi desativada. Entre em contato com o suporte.",
+  "@errorUserDisabled": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorNetwork": "Não foi possível conectar. Confira sua internet e tente novamente.",
+  "@errorNetwork": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorTooManyRequests": "Muitas tentativas. Aguarde alguns minutos e tente novamente.",
+  "@errorTooManyRequests": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorEmailSignInDisabled": "O acesso por e-mail ainda não foi habilitado no Firebase deste aplicativo.",
+  "@errorEmailSignInDisabled": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorIndexBuilding": "A busca está sendo preparada pelo servidor. Tente novamente em alguns minutos.",
+  "@errorIndexBuilding": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorPermissionDenied": "Não foi possível acessar seus dados. Verifique a sessão e a configuração das regras do aplicativo.",
+  "@errorPermissionDenied": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorSessionExpired": "Sua sessão precisa ser renovada. Saia e entre novamente.",
+  "@errorSessionExpired": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "errorGeneric": "Não foi possível concluir agora. Tente novamente.",
+  "@errorGeneric": {
+    "description": "Erros (mensagens do Firebase)"
+  },
+  "contractStatusPending": "Pendente",
+  "@contractStatusPending": {
+    "description": "Estados"
+  },
+  "contractStatusAccepted": "Ativa",
+  "@contractStatusAccepted": {
+    "description": "Estados"
+  },
+  "contractStatusDeclined": "Recusada",
+  "@contractStatusDeclined": {
+    "description": "Estados"
+  },
+  "contractStatusCancelled": "Cancelada",
+  "@contractStatusCancelled": {
+    "description": "Estados"
+  },
+  "contractStatusCompleted": "Concluída",
+  "@contractStatusCompleted": {
+    "description": "Estados"
+  },
+  "proposalStatusPending": "Aguardando resposta",
+  "@proposalStatusPending": {
+    "description": "Estados"
+  },
+  "proposalStatusAccepted": "Horário confirmado",
+  "@proposalStatusAccepted": {
+    "description": "Estados"
+  },
+  "proposalStatusDeclined": "Recusada",
+  "@proposalStatusDeclined": {
+    "description": "Estados"
+  },
+  "proposalStatusChangeRequested": "Alteração solicitada",
+  "@proposalStatusChangeRequested": {
+    "description": "Estados"
+  },
+  "proposalStatusCancelled": "Aula cancelada",
+  "@proposalStatusCancelled": {
+    "description": "Estados"
+  },
+  "lessonStateScheduled": "Agendada",
+  "@lessonStateScheduled": {
+    "description": "Estados"
+  },
+  "lessonStateInProgress": "Em andamento",
+  "@lessonStateInProgress": {
+    "description": "Estados"
+  },
+  "lessonStateCompleted": "Concluída",
+  "@lessonStateCompleted": {
+    "description": "Estados"
+  },
+  "lessonStateCancelled": "Cancelada",
+  "@lessonStateCancelled": {
+    "description": "Estados"
+  },
+  "notificationRequestCreated": "Nova solicitação de contratação",
+  "@notificationRequestCreated": {
+    "description": "Notificações"
+  },
+  "notificationRequestAccepted": "Solicitação aceita",
+  "@notificationRequestAccepted": {
+    "description": "Notificações"
+  },
+  "notificationRequestDeclined": "Solicitação recusada",
+  "@notificationRequestDeclined": {
+    "description": "Notificações"
+  },
+  "notificationRequestCancelled": "Solicitação cancelada",
+  "@notificationRequestCancelled": {
+    "description": "Notificações"
+  },
+  "notificationNewMessage": "Nova mensagem",
+  "@notificationNewMessage": {
+    "description": "Notificações"
+  },
+  "notificationProposalCreated": "Nova proposta de horário",
+  "@notificationProposalCreated": {
+    "description": "Notificações"
+  },
+  "notificationProposalUpdated": "Proposta de horário alterada",
+  "@notificationProposalUpdated": {
+    "description": "Notificações"
+  },
+  "notificationProposalAccepted": "Horário confirmado",
+  "@notificationProposalAccepted": {
+    "description": "Notificações"
+  },
+  "notificationProposalDeclined": "Proposta recusada",
+  "@notificationProposalDeclined": {
+    "description": "Notificações"
+  },
+  "notificationProposalChangeRequested": "Alteração de horário solicitada",
+  "@notificationProposalChangeRequested": {
+    "description": "Notificações"
+  },
+  "notificationProposalCancelled": "Aula cancelada",
+  "@notificationProposalCancelled": {
+    "description": "Notificações"
+  },
+  "notificationEndRequested": "Pedido de encerramento",
+  "@notificationEndRequested": {
+    "description": "Notificações"
+  },
+  "notificationContractCompleted": "Contratação concluída: avaliação disponível",
+  "@notificationContractCompleted": {
+    "description": "Notificações"
+  },
+  "noticesTitle": "Avisos",
+  "@noticesTitle": {
+    "description": "Notificações"
+  },
+  "markAllRead": "Marcar todas como lidas",
+  "@markAllRead": {
+    "description": "Notificações"
+  },
+  "allCaughtUp": "Tudo em dia.",
+  "@allCaughtUp": {
+    "description": "Notificações"
+  },
+  "unreadCount": "{count, plural, =1{1 não lida} other{{count} não lidas}}",
+  "@unreadCount": {
+    "description": "Notificações",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unreadPrefix": "Não lida. ",
+  "@unreadPrefix": {
+    "description": "Notificações"
+  },
+  "loadingNotices": "Carregando avisos",
+  "@loadingNotices": {
+    "description": "Notificações"
+  },
+  "noticesErrorTitle": "Não foi possível carregar os avisos",
+  "@noticesErrorTitle": {
+    "description": "Notificações"
+  },
+  "noNotices": "Nenhum aviso",
+  "@noNotices": {
+    "description": "Notificações"
+  },
+  "noNoticesDescription": "Solicitações, mensagens e horários aparecerão aqui em tempo real.",
+  "@noNoticesDescription": {
+    "description": "Notificações"
+  },
+  "agendaTitle": "Agenda de aulas",
+  "@agendaTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "agendaUpcoming": "Próximas",
+  "@agendaUpcoming": {
+    "description": "Agenda e lembretes"
+  },
+  "agendaUpcomingCount": "Próximas ({count})",
+  "@agendaUpcomingCount": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaHistory": "Histórico",
+  "@agendaHistory": {
+    "description": "Agenda e lembretes"
+  },
+  "agendaHistoryCount": "Histórico ({count})",
+  "@agendaHistoryCount": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaHistoryCountMore": "Histórico ({count}+)",
+  "@agendaHistoryCountMore": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingAgenda": "Carregando agenda",
+  "@loadingAgenda": {
+    "description": "Agenda e lembretes"
+  },
+  "agendaErrorTitle": "Não foi possível carregar a agenda",
+  "@agendaErrorTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "upcomingEmptyTitle": "Nenhuma aula agendada",
+  "@upcomingEmptyTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "upcomingEmptyDescription": "Horários confirmados no chat das contratações aparecem aqui.",
+  "@upcomingEmptyDescription": {
+    "description": "Agenda e lembretes"
+  },
+  "historyEmptyTitle": "Nenhuma aula no histórico",
+  "@historyEmptyTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "historyEmptyDescription": "Aulas concluídas e canceladas ficam guardadas aqui.",
+  "@historyEmptyDescription": {
+    "description": "Agenda e lembretes"
+  },
+  "historyLoadMore": "Carregar mais aulas",
+  "@historyLoadMore": {
+    "description": "Agenda e lembretes"
+  },
+  "historyLoadingMore": "Carregando mais aulas",
+  "@historyLoadingMore": {
+    "description": "Agenda e lembretes"
+  },
+  "historyEnd": "Não há mais aulas no histórico.",
+  "@historyEnd": {
+    "description": "Agenda e lembretes"
+  },
+  "historyLoadError": "Não foi possível carregar mais aulas do histórico.",
+  "@historyLoadError": {
+    "description": "Agenda e lembretes"
+  },
+  "myLessons": "Minhas aulas",
+  "@myLessons": {
+    "description": "Agenda e lembretes"
+  },
+  "myLessonsSubtitle": "Próximas aulas e histórico",
+  "@myLessonsSubtitle": {
+    "description": "Agenda e lembretes"
+  },
+  "nextLessons": "Próximas aulas",
+  "@nextLessons": {
+    "description": "Agenda e lembretes"
+  },
+  "noLessonScheduledNow": "Nenhuma aula agendada no momento.",
+  "@noLessonScheduledNow": {
+    "description": "Agenda e lembretes"
+  },
+  "openAgenda": "Ver agenda e histórico",
+  "@openAgenda": {
+    "description": "Agenda e lembretes"
+  },
+  "lessonDetailsTitle": "Detalhes da aula",
+  "@lessonDetailsTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "loadingLesson": "Carregando aula",
+  "@loadingLesson": {
+    "description": "Agenda e lembretes"
+  },
+  "lessonLoadError": "Não foi possível carregar a aula",
+  "@lessonLoadError": {
+    "description": "Agenda e lembretes"
+  },
+  "lessonNotFound": "Aula não encontrada",
+  "@lessonNotFound": {
+    "description": "Agenda e lembretes"
+  },
+  "lessonNotFoundDescription": "Ela pode ter sido substituída por outra proposta.",
+  "@lessonNotFoundDescription": {
+    "description": "Agenda e lembretes"
+  },
+  "meetingLinkMissing": "O link da reunião ainda não foi informado.",
+  "@meetingLinkMissing": {
+    "description": "Agenda e lembretes"
+  },
+  "cancelled": "Cancelada",
+  "@cancelled": {
+    "description": "Agenda e lembretes"
+  },
+  "cancelledBy": "Cancelada por {name}",
+  "@cancelledBy": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelledByAt": "Cancelada por {name} em {date}",
+  "@cancelledByAt": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonCompletedNote": "Aula concluída. O registro fica guardado no histórico.",
+  "@lessonCompletedNote": {
+    "description": "Agenda e lembretes"
+  },
+  "joinMeeting": "Entrar na reunião",
+  "@joinMeeting": {
+    "description": "Agenda e lembretes"
+  },
+  "openChat": "Abrir conversa",
+  "@openChat": {
+    "description": "Agenda e lembretes"
+  },
+  "viewLesson": "Ver aula",
+  "@viewLesson": {
+    "description": "Agenda e lembretes"
+  },
+  "modeToBeAgreed": "Modalidade a combinar",
+  "@modeToBeAgreed": {
+    "description": "Agenda e lembretes"
+  },
+  "cancelLesson": "Cancelar aula",
+  "@cancelLesson": {
+    "description": "Agenda e lembretes"
+  },
+  "cancelLessonQuestion": "Cancelar aula?",
+  "@cancelLessonQuestion": {
+    "description": "Agenda e lembretes"
+  },
+  "cancelLessonHint": "A outra parte será avisada",
+  "@cancelLessonHint": {
+    "description": "Agenda e lembretes"
+  },
+  "cancelLessonSuccess": "Aula cancelada. A outra parte foi avisada e a aula ficou no histórico.",
+  "@cancelLessonSuccess": {
+    "description": "Agenda e lembretes"
+  },
+  "noLessonsForContract": "Nenhuma aula agendada. Combine um horário pelo chat.",
+  "@noLessonsForContract": {
+    "description": "Agenda e lembretes"
+  },
+  "contractHistoryLessons": "Histórico: {count, plural, =1{1 aula} other{{count} aulas}}",
+  "@contractHistoryLessons": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderSoon": "Sua aula começa em 30 minutos",
+  "@reminderSoon": {
+    "description": "Agenda e lembretes"
+  },
+  "reminderStarting": "Sua aula está começando",
+  "@reminderStarting": {
+    "description": "Agenda e lembretes"
+  },
+  "reminderLink": "Link: {url}",
+  "@reminderLink": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "remindersSection": "Lembretes de aula",
+  "@remindersSection": {
+    "description": "Agenda e lembretes"
+  },
+  "closeNotice": "Fechar aviso",
+  "@closeNotice": {
+    "description": "Agenda e lembretes"
+  },
+  "confirmPresence": "Confirmar presença",
+  "@confirmPresence": {
+    "description": "Agenda e lembretes"
+  },
+  "presenceConfirmedSuccess": "Presença confirmada.",
+  "@presenceConfirmedSuccess": {
+    "description": "Agenda e lembretes"
+  },
+  "presenceConfirmedByYou": "Você confirmou presença.",
+  "@presenceConfirmedByYou": {
+    "description": "Agenda e lembretes"
+  },
+  "presenceConfirmedBy": "{name} confirmou presença.",
+  "@presenceConfirmedBy": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presenceNotConfirmed": "{name} ainda não confirmou presença.",
+  "@presenceNotConfirmed": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addToCalendar": "Adicionar ao calendário",
+  "@addToCalendar": {
+    "description": "Agenda e lembretes"
+  },
+  "icsDownloaded": "Arquivo de calendário (.ics) baixado. Abra-o para adicionar a aula à sua agenda.",
+  "@icsDownloaded": {
+    "description": "Agenda e lembretes"
+  },
+  "icsCopied": "Conteúdo do arquivo de calendário copiado. Cole em um arquivo .ics para importar na sua agenda.",
+  "@icsCopied": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatWeekly": "Repetir semanalmente",
+  "@repeatWeekly": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatTitle": "Repetir aula semanalmente",
+  "@repeatTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatSubtitle": "Com {name}, na mesma modalidade. Cada horário vai como proposta para aprovação.",
+  "@repeatSubtitle": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatWeekdays": "Dias da semana",
+  "@repeatWeekdays": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatStart": "Início",
+  "@repeatStart": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatEnd": "Término",
+  "@repeatEnd": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatWeeks": "{count, plural, =1{1 semana} other{{count} semanas}}",
+  "@repeatWeeks": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatPreview": "Prévia",
+  "@repeatPreview": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatNothing": "Nenhum horário futuro com essas escolhas.",
+  "@repeatNothing": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatOutsideAvailability": "Fora da disponibilidade do professor",
+  "@repeatOutsideAvailability": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatConflict": "Conflito com outra aula",
+  "@repeatConflict": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatNotice": "Horários com alerta não são enviados. O professor aprova ou recusa cada proposta; nada é confirmado automaticamente.",
+  "@repeatNotice": {
+    "description": "Agenda e lembretes"
+  },
+  "repeatSend": "{count, plural, =0{Nenhum horário para enviar} =1{Enviar 1 proposta} other{Enviar {count} propostas}}",
+  "@repeatSend": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatSent": "{count, plural, =1{1 proposta enviada ao professor.} other{{count} propostas enviadas ao professor.}}",
+  "@repeatSent": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatNote": "Repetição semanal",
+  "@repeatNote": {
+    "description": "Agenda e lembretes"
+  },
+  "summaryTitle": "Resumo",
+  "@summaryTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "summaryLoading": "Carregando resumo",
+  "@summaryLoading": {
+    "description": "Agenda e lembretes"
+  },
+  "summaryLessonsThisWeek": "Aulas nesta semana",
+  "@summaryLessonsThisWeek": {
+    "description": "Agenda e lembretes"
+  },
+  "summaryHours": "Horas dadas (30 dias)",
+  "@summaryHours": {
+    "description": "Agenda e lembretes"
+  },
+  "summaryActiveStudents": "Alunos ativos",
+  "@summaryActiveStudents": {
+    "description": "Agenda e lembretes"
+  },
+  "summaryPending": "Solicitações pendentes",
+  "@summaryPending": {
+    "description": "Agenda e lembretes"
+  },
+  "suggestionsTitle": "Sugestões pela sua disponibilidade",
+  "@suggestionsTitle": {
+    "description": "Agenda e lembretes"
+  },
+  "suggestionsEmpty": "Sem horários livres na sua disponibilidade nos próximos 14 dias.",
+  "@suggestionsEmpty": {
+    "description": "Agenda e lembretes"
+  },
+  "offlineAgenda": "Sem conexão: mostrando a última agenda carregada. Ela será atualizada quando a internet voltar.",
+  "@offlineAgenda": {
+    "description": "Agenda e lembretes"
+  },
+  "offlineSavedAt": "Dados de {date}; podem estar desatualizados.",
+  "@offlineSavedAt": {
+    "description": "Agenda e lembretes",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTitleFallback": "Conversa",
+  "@chatTitleFallback": {
+    "description": "Chat e propostas"
+  },
+  "chatUnavailableTitle": "Conversa indisponível",
+  "@chatUnavailableTitle": {
+    "description": "Chat e propostas"
+  },
+  "chatUnavailableDescription": "O chat é liberado quando o professor aceita a solicitação.",
+  "@chatUnavailableDescription": {
+    "description": "Chat e propostas"
+  },
+  "chatReadOnly": "Contratação concluída: a conversa fica disponível somente para leitura.",
+  "@chatReadOnly": {
+    "description": "Chat e propostas"
+  },
+  "chatLoadingMessages": "Carregando mensagens",
+  "@chatLoadingMessages": {
+    "description": "Chat e propostas"
+  },
+  "chatMessagesError": "Não foi possível carregar as mensagens",
+  "@chatMessagesError": {
+    "description": "Chat e propostas"
+  },
+  "chatEmpty": "Nenhuma mensagem ainda.",
+  "@chatEmpty": {
+    "description": "Chat e propostas"
+  },
+  "chatSending": "Enviando…",
+  "@chatSending": {
+    "description": "Chat e propostas"
+  },
+  "chatStatusSending": "Enviando",
+  "@chatStatusSending": {
+    "description": "Chat e propostas"
+  },
+  "chatStatusSent": "Enviada",
+  "@chatStatusSent": {
+    "description": "Chat e propostas"
+  },
+  "chatMessageSent": "Mensagem enviada",
+  "@chatMessageSent": {
+    "description": "Chat e propostas"
+  },
+  "chatMessageFrom": "Mensagem de {sender}",
+  "@chatMessageFrom": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLessonCancelled": "{sender} cancelou a aula",
+  "@chatLessonCancelled": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLessonCancelledOn": "{sender} cancelou a aula de {date}",
+  "@chatLessonCancelledOn": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatContractAccepted": "{sender} aceitou a contratação. Combinem os horários por aqui.",
+  "@chatContractAccepted": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "chatEndRequested": "{sender} pediu o encerramento da contratação.",
+  "@chatEndRequested": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "chatProposalUpdated": "{sender} editou a proposta de horário.",
+  "@chatProposalUpdated": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "chatProposalDeclined": "{sender} recusou a proposta de horário",
+  "@chatProposalDeclined": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "chatProposalChangeRequested": "{sender} pediu alteração do horário",
+  "@chatProposalChangeRequested": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonCancelledTitle": "Aula cancelada",
+  "@lessonCancelledTitle": {
+    "description": "Chat e propostas"
+  },
+  "lessonConfirmedTitle": "Horário confirmado",
+  "@lessonConfirmedTitle": {
+    "description": "Chat e propostas"
+  },
+  "confirmedBy": "Confirmado por {name}",
+  "@confirmedBy": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmedByAt": "Confirmado por {name} em {date}",
+  "@confirmedByAt": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalBy": "Proposta de horário · {author}",
+  "@proposalBy": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalExpired": "Horário vencido",
+  "@proposalExpired": {
+    "description": "Chat e propostas"
+  },
+  "proposalVersion": "versão {version} (editada)",
+  "@proposalVersion": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "proposalResponse": "Resposta: {note}",
+  "@proposalResponse": {
+    "description": "Chat e propostas",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "suggestOtherTime": "Sugerir outro horário",
+  "@suggestOtherTime": {
+    "description": "Chat e propostas"
+  },
+  "requestChange": "Solicitar alteração",
+  "@requestChange": {
+    "description": "Chat e propostas"
+  },
+  "editProposal": "Editar proposta",
+  "@editProposal": {
+    "description": "Chat e propostas"
+  },
+  "confirmTimeTitle": "Confirmar horário",
+  "@confirmTimeTitle": {
+    "description": "Chat e propostas"
+  },
+  "confirmTimeQuestion": "Confirmar horário?",
+  "@confirmTimeQuestion": {
+    "description": "Chat e propostas"
+  },
+  "meetingLinkOptional": "Link da reunião (opcional)",
+  "@meetingLinkOptional": {
+    "description": "Chat e propostas"
+  },
+  "changeRequestLabel": "O que precisa mudar?",
+  "@changeRequestLabel": {
+    "description": "Chat e propostas"
+  },
+  "declineProposalTitle": "Recusar proposta",
+  "@declineProposalTitle": {
+    "description": "Chat e propostas"
+  },
+  "proposalTimeConfirmed": "Horário confirmado.",
+  "@proposalTimeConfirmed": {
+    "description": "Chat e propostas"
+  },
+  "proposalDeclinedSuccess": "Proposta recusada.",
+  "@proposalDeclinedSuccess": {
+    "description": "Chat e propostas"
+  },
+  "changeRequestSent": "Pedido de alteração enviado.",
+  "@changeRequestSent": {
+    "description": "Chat e propostas"
+  },
+  "suggestedOtherNote": "Sugeriu outro horário",
+  "@suggestedOtherNote": {
+    "description": "Chat e propostas"
+  },
+  "otherTimeSuggested": "Novo horário sugerido.",
+  "@otherTimeSuggested": {
+    "description": "Chat e propostas"
+  },
+  "proposalUpdatedSuccess": "Proposta atualizada.",
+  "@proposalUpdatedSuccess": {
+    "description": "Chat e propostas"
+  },
+  "proposalSent": "Proposta enviada.",
+  "@proposalSent": {
+    "description": "Chat e propostas"
+  },
+  "chatStatusRead": "Lida",
+  "@chatStatusRead": {
+    "description": "Chat e propostas"
+  },
+  "quickReplyArriving": "Chego em 5 minutos.",
+  "@quickReplyArriving": {
+    "description": "Chat e propostas"
+  },
+  "quickReplyReschedule": "Podemos remarcar?",
+  "@quickReplyReschedule": {
+    "description": "Chat e propostas"
+  },
+  "quickReplyTimeWorks": "Esse horário funciona para mim.",
+  "@quickReplyTimeWorks": {
+    "description": "Chat e propostas"
+  },
+  "quickReplyMaterial": "Vou enviar o material.",
+  "@quickReplyMaterial": {
+    "description": "Chat e propostas"
+  },
+  "quickReplyConfirmed": "A aula foi confirmada.",
+  "@quickReplyConfirmed": {
+    "description": "Chat e propostas"
+  },
+  "quickReplyTooltip": "Enviar esta resposta rápida",
+  "@quickReplyTooltip": {
+    "description": "Chat e propostas"
+  },
+  "proposeTime": "Propor horário",
+  "@proposeTime": {
+    "description": "Chat e propostas"
+  },
+  "messageHint": "Escreva uma mensagem",
+  "@messageHint": {
+    "description": "Chat e propostas"
+  },
+  "sendMessage": "Enviar mensagem",
+  "@sendMessage": {
+    "description": "Chat e propostas"
+  },
+  "contractsTitle": "Contratações",
+  "@contractsTitle": {
+    "description": "Contratações"
+  },
+  "requestsTitle": "Solicitações de alunos",
+  "@requestsTitle": {
+    "description": "Contratações"
+  },
+  "filterPending": "Pendentes",
+  "@filterPending": {
+    "description": "Contratações"
+  },
+  "filterActive": "Ativas",
+  "@filterActive": {
+    "description": "Contratações"
+  },
+  "filterHistory": "Histórico",
+  "@filterHistory": {
+    "description": "Contratações"
+  },
+  "filterWithCount": "{label} ({count})",
+  "@filterWithCount": {
+    "description": "Contratações",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingContracts": "Carregando contratações",
+  "@loadingContracts": {
+    "description": "Contratações"
+  },
+  "emptyRequestsNew": "Nenhuma solicitação nova",
+  "@emptyRequestsNew": {
+    "description": "Contratações"
+  },
+  "emptyRequestsNewDescription": "Quando um aluno solicitar uma contratação, ela aparecerá aqui.",
+  "@emptyRequestsNewDescription": {
+    "description": "Contratações"
+  },
+  "emptyPending": "Nenhuma solicitação pendente",
+  "@emptyPending": {
+    "description": "Contratações"
+  },
+  "emptyPendingDescription": "Encontre um professor na busca e toque em “Contratar professor”.",
+  "@emptyPendingDescription": {
+    "description": "Contratações"
+  },
+  "emptyActive": "Nenhuma contratação ativa",
+  "@emptyActive": {
+    "description": "Contratações"
+  },
+  "emptyActiveDescription": "Contratações aceitas aparecem aqui, com acesso ao chat.",
+  "@emptyActiveDescription": {
+    "description": "Contratações"
+  },
+  "emptyHistory": "Histórico vazio",
+  "@emptyHistory": {
+    "description": "Contratações"
+  },
+  "emptyHistoryDescription": "Contratações concluídas, recusadas ou canceladas ficam registradas aqui.",
+  "@emptyHistoryDescription": {
+    "description": "Contratações"
+  },
+  "reviewHighlight": "Abra para ver ou registrar sua avaliação",
+  "@reviewHighlight": {
+    "description": "Contratações"
+  },
+  "acceptRequestQuestion": "Aceitar solicitação?",
+  "@acceptRequestQuestion": {
+    "description": "Contratações"
+  },
+  "declineRequestQuestion": "Recusar solicitação?",
+  "@declineRequestQuestion": {
+    "description": "Contratações"
+  },
+  "acceptRequestMessage": "A contratação com {name} ficará ativa e o chat será liberado.",
+  "@acceptRequestMessage": {
+    "description": "Contratações",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "declineRequestMessage": "{name} verá que a solicitação foi recusada.",
+  "@declineRequestMessage": {
+    "description": "Contratações",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAcceptedSuccess": "Solicitação aceita. O chat foi liberado.",
+  "@requestAcceptedSuccess": {
+    "description": "Contratações"
+  },
+  "requestDeclinedSuccess": "Solicitação recusada.",
+  "@requestDeclinedSuccess": {
+    "description": "Contratações"
+  },
+  "requestedAt": "Solicitada em {date}",
+  "@requestedAt": {
+    "description": "Contratações",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "respondedAt": "Respondida em {date}",
+  "@respondedAt": {
+    "description": "Contratações",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "completedAt": "Concluída em {date}",
+  "@completedAt": {
+    "description": "Contratações",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endAwaitingYou": "Encerramento solicitado: aguarda sua confirmação",
+  "@endAwaitingYou": {
+    "description": "Contratações"
+  },
+  "endAwaitingOther": "Você pediu o encerramento: aguardando a outra parte",
+  "@endAwaitingOther": {
+    "description": "Contratações"
+  },
+  "contractTitle": "Contratação",
+  "@contractTitle": {
+    "description": "Contratações"
+  },
+  "contractUnavailable": "Contratação indisponível",
+  "@contractUnavailable": {
+    "description": "Contratações"
+  },
+  "contractNotFound": "Contratação não encontrada",
+  "@contractNotFound": {
+    "description": "Contratações"
+  },
+  "contractNotFoundDescription": "Ela pode ter sido removida.",
+  "@contractNotFoundDescription": {
+    "description": "Contratações"
+  },
+  "studentMessage": "Mensagem do aluno",
+  "@studentMessage": {
+    "description": "Contratações"
+  },
+  "viewStudentProfile": "Ver perfil do aluno",
+  "@viewStudentProfile": {
+    "description": "Contratações"
+  },
+  "viewTeacherProfile": "Ver perfil do professor",
+  "@viewTeacherProfile": {
+    "description": "Contratações"
+  },
+  "awaitingTeacher": "Aguardando a resposta do professor.",
+  "@awaitingTeacher": {
+    "description": "Contratações"
+  },
+  "cancelRequest": "Cancelar solicitação",
+  "@cancelRequest": {
+    "description": "Contratações"
+  },
+  "cancelRequestQuestion": "Cancelar solicitação?",
+  "@cancelRequestQuestion": {
+    "description": "Contratações"
+  },
+  "cancelRequestMessage": "O professor será avisado e você poderá solicitar novamente depois.",
+  "@cancelRequestMessage": {
+    "description": "Contratações"
+  },
+  "requestCancelledSuccess": "Solicitação cancelada.",
+  "@requestCancelledSuccess": {
+    "description": "Contratações"
+  },
+  "declinedInfo": "O professor recusou esta solicitação. Você pode buscar outros professores.",
+  "@declinedInfo": {
+    "description": "Contratações"
+  },
+  "cancelledInfo": "Esta solicitação foi cancelada pelo aluno.",
+  "@cancelledInfo": {
+    "description": "Contratações"
+  },
+  "openChatAndTimes": "Abrir conversa e horários",
+  "@openChatAndTimes": {
+    "description": "Contratações"
+  },
+  "viewChatHistory": "Ver histórico da conversa",
+  "@viewChatHistory": {
+    "description": "Contratações"
+  },
+  "endTitle": "Encerramento",
+  "@endTitle": {
+    "description": "Contratações"
+  },
+  "endExplanation": "A contratação é concluída quando uma parte pede o encerramento e a outra confirma. As avaliações são liberadas depois disso.",
+  "@endExplanation": {
+    "description": "Contratações"
+  },
+  "endRequestedByOther": "{name} pediu para encerrar a contratação.",
+  "@endRequestedByOther": {
+    "description": "Contratações",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endRequestedByYou": "Você pediu o encerramento. Aguardando a confirmação de {name}.",
+  "@endRequestedByYou": {
+    "description": "Contratações",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endContract": "Encerrar contratação",
+  "@endContract": {
+    "description": "Contratações"
+  },
+  "requestEndQuestion": "Pedir encerramento?",
+  "@requestEndQuestion": {
+    "description": "Contratações"
+  },
+  "requestEndMessage": "{name} terá 24 horas para aceitar ou rejeitar. Sem resposta nesse prazo, a contratação será encerrada automaticamente.",
+  "@requestEndMessage": {
+    "description": "Contratações",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestEnd": "Pedir encerramento",
+  "@requestEnd": {
+    "description": "Contratações"
+  },
+  "endRequestSent": "Pedido de encerramento enviado.",
+  "@endRequestSent": {
+    "description": "Contratações"
+  },
+  "confirmEnd": "Confirmar encerramento",
+  "@confirmEnd": {
+    "description": "Contratações"
+  },
+  "confirmEndQuestion": "Confirmar encerramento?",
+  "@confirmEndQuestion": {
+    "description": "Contratações"
+  },
+  "confirmEndMessage": "A contratação será concluída, o chat ficará somente para leitura e as avaliações serão liberadas.",
+  "@confirmEndMessage": {
+    "description": "Contratações"
+  },
+  "endCancelsLessons": "{count, plural, =1{1 aula futura confirmada será cancelada e ficará no histórico, e a outra parte será avisada.} other{{count} aulas futuras confirmadas serão canceladas e ficarão no histórico, e a outra parte será avisada.}}",
+  "@endCancelsLessons": {
+    "description": "Contratações",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contractCompletedSuccess": "Contratação concluída.",
+  "@contractCompletedSuccess": {
+    "description": "Contratações"
+  },
+  "contractCompletedWithLessons": "{count, plural, =1{Contratação concluída. 1 aula futura foi cancelada.} other{Contratação concluída. {count} aulas futuras foram canceladas.}}",
+  "@contractCompletedWithLessons": {
+    "description": "Contratações",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "keepActive": "Rejeitar e manter ativa",
+  "@keepActive": {
+    "description": "Contratações"
+  },
+  "keptActive": "Pedido rejeitado: a contratação continua ativa.",
+  "@keptActive": {
+    "description": "Contratações"
+  },
+  "withdrawRequest": "Retirar pedido",
+  "@withdrawRequest": {
+    "description": "Contratações"
+  },
+  "requestWithdrawn": "Pedido retirado.",
+  "@requestWithdrawn": {
+    "description": "Contratações"
+  },
+  "yourReviewOf": "Sua avaliação de {name}",
+  "@yourReviewOf": {
+    "description": "Contratações",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTeacher": "Avaliar professor",
+  "@reviewTeacher": {
+    "description": "Contratações"
+  },
+  "studentEvaluationDone": "Avaliação do aluno registrada",
+  "@studentEvaluationDone": {
+    "description": "Contratações"
+  },
+  "studentEvaluationDoneBody": "Ela é visível apenas para professores e não pode ser alterada.",
+  "@studentEvaluationDoneBody": {
+    "description": "Contratações"
+  },
+  "evaluateStudent": "Avaliar aluno (visível só para professores)",
+  "@evaluateStudent": {
+    "description": "Contratações"
+  },
+  "notificationEndRejected": "Pedido de encerramento rejeitado: a contratação continua",
+  "@notificationEndRejected": {
+    "description": "Conta e privacidade"
+  },
+  "notificationEndExpired": "Contratação encerrada automaticamente (sem resposta em 24 horas)",
+  "@notificationEndExpired": {
+    "description": "Conta e privacidade"
+  },
+  "endDeadlineForYou": "Responda até {date}. Sem resposta, a contratação será encerrada automaticamente.",
+  "@endDeadlineForYou": {
+    "description": "Conta e privacidade",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endDeadlineForOther": "{name} tem até {date} para responder. Sem resposta, a contratação será encerrada automaticamente.",
+  "@endDeadlineForOther": {
+    "description": "Conta e privacidade",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "endDeadlinePassed": "O prazo de 24 horas terminou: a contratação está sendo encerrada.",
+  "@endDeadlinePassed": {
+    "description": "Conta e privacidade"
+  },
+  "endResolutionAccepted": "Encerrada a pedido de uma das partes, com a concordância da outra.",
+  "@endResolutionAccepted": {
+    "description": "Conta e privacidade"
+  },
+  "endResolutionExpired": "Encerrada automaticamente: o pedido de encerramento não foi respondido em 24 horas.",
+  "@endResolutionExpired": {
+    "description": "Conta e privacidade"
+  },
+  "notificationAccountDeleted": "Contratação encerrada: a outra pessoa excluiu a conta",
+  "@notificationAccountDeleted": {
+    "description": "Conta e privacidade"
+  },
+  "contractClosedAccountDeleted": "Contratação encerrada porque uma das contas foi excluída. O histórico continua disponível.",
+  "@contractClosedAccountDeleted": {
+    "description": "Conta e privacidade"
+  },
+  "accountPrivacyTitle": "Conta e privacidade",
+  "@accountPrivacyTitle": {
+    "description": "Conta e privacidade"
+  },
+  "termsAcceptedOn": "Termos e Política aceitos em {date}.",
+  "@termsAcceptedOn": {
+    "description": "Conta e privacidade",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccount": "Excluir minha conta",
+  "@deleteAccount": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountSubtitle": "Apaga seus dados pessoais de forma permanente",
+  "@deleteAccountSubtitle": {
+    "description": "Conta e privacidade"
+  },
+  "termsUpdatedTitle": "Atualizamos os Termos de Uso e a Política de Privacidade",
+  "@termsUpdatedTitle": {
+    "description": "Conta e privacidade"
+  },
+  "termsUpdatedBody": "Leia as novas versões. Para continuar usando o PertoProf, confirme que você as aceita.",
+  "@termsUpdatedBody": {
+    "description": "Conta e privacidade"
+  },
+  "acceptTerms": "Li e aceito",
+  "@acceptTerms": {
+    "description": "Conta e privacidade"
+  },
+  "termsAccepted": "Aceite registrado.",
+  "@termsAccepted": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountHeadline": "Excluir sua conta do PertoProf",
+  "@deleteAccountHeadline": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountPermanent": "Esta ação é permanente e não pode ser desfeita. Para usar o PertoProf de novo, será preciso criar outra conta.",
+  "@deleteAccountPermanent": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountRemovedTitle": "O que será apagado",
+  "@deleteAccountRemovedTitle": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountRemovedBody": "Seu cadastro e login, seu perfil de professor (que sai da busca) ou sua apresentação de aluno, favoritos, avisos e as avaliações privadas que você recebeu como aluno.",
+  "@deleteAccountRemovedBody": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountKeptTitle": "O que fica, sem o seu nome",
+  "@deleteAccountKeptTitle": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountKeptBody": "Para não apagar o histórico da outra pessoa, contratações, mensagens e aulas passadas continuam com o seu nome trocado por “Usuário removido”. Contratações em andamento são encerradas e aulas futuras canceladas, com aviso à outra parte. Avaliações públicas de professores não identificam o aluno e são mantidas.",
+  "@deleteAccountKeptBody": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountUnderstood": "Entendo que a exclusão é permanente.",
+  "@deleteAccountUnderstood": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountPasswordLabel": "Senha atual",
+  "@deleteAccountPasswordLabel": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountPasswordHelper": "Por segurança, confirme sua senha.",
+  "@deleteAccountPasswordHelper": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountPasswordRequired": "Digite sua senha para confirmar.",
+  "@deleteAccountPasswordRequired": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountWrongPassword": "Senha incorreta. Nenhum dado foi apagado.",
+  "@deleteAccountWrongPassword": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountFailed": "A exclusão não terminou: {error} Você pode tentar novamente; o que já foi feito não se repete.",
+  "@deleteAccountFailed": {
+    "description": "Conta e privacidade",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountConfirm": "Excluir minha conta definitivamente",
+  "@deleteAccountConfirm": {
+    "description": "Conta e privacidade"
+  },
+  "deletionStepVerifying": "Confirmando sua senha…",
+  "@deletionStepVerifying": {
+    "description": "Conta e privacidade"
+  },
+  "deletionStepContracts": "Encerrando contratações e anonimizando o histórico…",
+  "@deletionStepContracts": {
+    "description": "Conta e privacidade"
+  },
+  "deletionStepPersonalData": "Apagando favoritos, avisos e perfil…",
+  "@deletionStepPersonalData": {
+    "description": "Conta e privacidade"
+  },
+  "deletionStepLogin": "Excluindo o acesso…",
+  "@deletionStepLogin": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountDone": "Sua conta foi excluída.",
+  "@deleteAccountDone": {
+    "description": "Conta e privacidade"
+  },
+  "deleteAccountClose": "Concluir",
+  "@deleteAccountClose": {
+    "description": "Conta e privacidade"
+  },
+  "savedSearches": "Buscas salvas",
+  "@savedSearches": {
+    "description": "Buscas salvas"
+  },
+  "savedSearchesHint": "Ficam neste aparelho. Ao abrir o app, avisamos quando surgirem professores novos compatíveis (não há aviso com o app fechado).",
+  "@savedSearchesHint": {
+    "description": "Buscas salvas"
+  },
+  "saveCurrentSearch": "Salvar a busca atual",
+  "@saveCurrentSearch": {
+    "description": "Buscas salvas"
+  },
+  "saveSearchTitle": "Salvar busca",
+  "@saveSearchTitle": {
+    "description": "Buscas salvas"
+  },
+  "saveSearchName": "Nome da busca",
+  "@saveSearchName": {
+    "description": "Buscas salvas"
+  },
+  "saveSearch": "Salvar",
+  "@saveSearch": {
+    "description": "Buscas salvas"
+  },
+  "noSavedSearches": "Nenhuma busca salva ainda.",
+  "@noSavedSearches": {
+    "description": "Buscas salvas"
+  },
+  "newTeachersFound": "{count, plural, =1{1 professor novo} other{{count} professores novos}}",
+  "@newTeachersFound": {
+    "description": "Buscas salvas",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedSearchOptions": "Opções da busca salva",
+  "@savedSearchOptions": {
+    "description": "Buscas salvas"
+  },
+  "updateSearchWithCurrent": "Atualizar com a busca atual",
+  "@updateSearchWithCurrent": {
+    "description": "Buscas salvas"
+  },
+  "renameSearch": "Renomear",
+  "@renameSearch": {
+    "description": "Buscas salvas"
+  },
+  "deleteSearch": "Excluir",
+  "@deleteSearch": {
+    "description": "Buscas salvas"
+  },
+  "favoritesTitle": "Favoritos",
+  "@favoritesTitle": {
+    "description": "Favoritos"
+  },
+  "loadingFavorites": "Carregando favoritos",
+  "@loadingFavorites": {
+    "description": "Favoritos"
+  },
+  "noFavorites": "Nenhum favorito ainda",
+  "@noFavorites": {
+    "description": "Favoritos"
+  },
+  "noFavoritesDescription": "Toque no coração na busca ou no perfil de um professor para salvá-lo aqui.",
+  "@noFavoritesDescription": {
+    "description": "Favoritos"
+  },
+  "pausedProfile": "Perfil pausado no momento: não aceita novas contratações",
+  "@pausedProfile": {
+    "description": "Favoritos"
+  },
+  "teacherUnavailable": "Professor indisponível",
+  "@teacherUnavailable": {
+    "description": "Favoritos"
+  },
+  "teacherGone": "Este professor não está mais disponível no PertoProf.",
+  "@teacherGone": {
+    "description": "Favoritos"
+  }
+}
