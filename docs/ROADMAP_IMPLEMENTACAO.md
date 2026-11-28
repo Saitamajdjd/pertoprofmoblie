@@ -759,9 +759,10 @@ encerrando e limpando agenda e lembretes); regras 72 (6 novos em `test_rules/end
 
 ## 6. Pendências externas (dependem do responsável)
 
-1. **Git**: instalar o Git (ou autorizar o Git portátil em `.tools/git`), inicializar o
-   repositório e enviar ao remoto vazio `Saitamajdjd/pertoprofmoblie`, sem `push --force`.
-   Nenhuma chave privada (`key.properties`, `*.jks`, contas de serviço) deve ser versionada.
+1. **Git**: concluído em 28/11/2026 — repositório inicializado com o Git portátil
+   (`.tools/git`) e enviado para `Saitamajdjd/pertoprofmoblie` (branch `main`). Nunca usar
+   `push --force`; nenhuma chave privada (`key.properties`, `*.jks`, contas de serviço) deve ser
+   versionada.
 2. **Android SDK**: instalar para gerar e testar APK/AAB.
 3. **Funcionalidades que dependem de Cloud Functions** (não implantáveis no Spark): ver §4.2.
 4. **Dados jurídicos (LGPD)** — Etapa I: controlador, CNPJ/CPF, endereço, encarregado (DPO),
